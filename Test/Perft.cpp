@@ -212,9 +212,6 @@ public:
     
             for(auto i: move.second)
             {  
-                std::cout<<"preMOSSA: ["<<start_square_piece<<"->"<<i<<"]"<<"    DEPTH: "<<depth<<std::endl;
-                std::cout<<"FEN: "<<fen_string.get()->get_fen_string()<<std::endl;
-
                 //Importante variabile per gestire se è mosso oppure no
                 bool is_moved;
                 bool is_enpassant_divide;
@@ -239,13 +236,6 @@ public:
                 //Eseguo la mossa
                 bool execute_move = engine.get()->handle_move(start_square_piece,i);
 
-                std::cout<<"dopoMOSSA: ["<<start_square_piece<<"->"<<i<<"]"<<"    DEPTH: "<<depth<<std::endl;
-                std::cout<<"FEN: "<<fen_string.get()->get_fen_string()<<std::endl;
-                std::cout<<"dopoMossa: La mappa enpassant registra..."<<std::endl;
-                for(const auto& itr : fen_string.get()->get_map_square_enpassant())
-                {
-                    std::cout<<" Chiave:["<<itr.first<<"] -> Enpassant?["<<itr.second<<"] "<<std::endl;
-                }
 
                 if(!execute_move)
                 {
@@ -272,16 +262,10 @@ public:
                 
                 engine_update_moves.get()->update_moves_all_piece();
 
-                if(fen_string.get()->get_fen_string() == "kn6/1p1p4/pPpP1pp1/P1P2P2/P4p1p/1P2pPpP/4P1P1/6NK w 32 0 ")
-                {
-                    std::cout<<"-----$ATTENZIONE! IN QUESTA SITUAZIONE SPARISCE PEDONE CHE STA EFFETTUANDO ENPASSANT--------------"<<std::endl;
-                }
+                
                 //3) Effettuo ricorsione 
-                std::cout<<"Effettuo ricorsione (depth -1)"<<std::endl;
                 number_position += divide(depth-1,initial_depth, next_turn);
                 
-                std::cout<<"dopoDIVIDE, mossa registrata: ["<<start_square_piece<<"->"<<i<<"]"<<"    DEPTH: "<<depth<<std::endl;
-
                 engine.get()->set_piece_capture(capture_piece);
                 engine_enpassant.get()->set_is_enpassant(is_enpassant_divide);
 
@@ -303,12 +287,6 @@ public:
 
                 engine_update_moves.get()->update_moves_all_piece();
                 
-                std::cout<<"FEN: "<<fen_string.get()->get_fen_string()<<std::endl;
-                std::cout<<"dopo_unmake_move: La mappa enpassant registra..."<<std::endl;
-                for(const auto& itr : fen_string.get()->get_map_square_enpassant())
-                {
-                    std::cout<<" Chiave:["<<itr.first<<"] -> Enpassant?["<<itr.second<<"] "<<std::endl;
-                }
             }
         }
         if(depth==initial_depth)

@@ -154,23 +154,9 @@ bool Movement_Piece::handle_move(int from, int to)
         move.set_type_piece(PAWN);
     }
 
-    if
-    (
-        fen_shared.get()->get_fen_string() == "kn6/1p1p4/pPpP1pp1/P1P2P2/Pp3p1p/1P2pPpP/4P1P1/6NK b  -  0 "
-        &&
-        from==22
-        &&
-        to == 30
-    )
-    {
-        //num_debug == 69;
-    }
-
     //Gestisco caso enpassant:
     if(piece[from]->get_is_pawn_enpassant())
     {
-        //std::cout<<"ciao sono entrato dentro caso enpassant handle_move"<<std::endl;
-
         if(piece[move.get_to_square()])
         {
             piece_capture = piece[move.get_to_square()]->get_name_piece();
@@ -237,7 +223,6 @@ bool Movement_Piece::handle_move(int from, int to)
     }
     else
     {
-        std::cout<<"Il pezzo in to_square non ha potere enpassant"<<std::endl;
         is_case_enpassant = false;
     }
 
@@ -286,18 +271,8 @@ bool Movement_Piece::handle_move(int from, int to)
 bool Movement_Piece::unmake_move(int from, int to)
 {
     bool is_capture_case = false;
-    bool is_enpassant_case = false;
     const auto &piece = fen_shared.get()->get_piece();
 
-    if
-    (
-        fen_shared.get()->get_fen_string() == "kn6/1p1p4/pPpP1pP1/P1P5/1p3p1p/1P2pPpP/P3P1P1/6NK b  -  0 "   
-    )
-    {
-        std::cout<<"----------CIAOOOOOOOO DA UNMAKE_MOVE-------------"<<std::endl;
-        num_debug = 96;
-    }
-    
     //1) Cancella l'ultima mossa dallo stack
     if(!stack.empty())
     {
@@ -307,13 +282,7 @@ bool Movement_Piece::unmake_move(int from, int to)
     //2) Rigenera il pezzo eventualmente mangiato
     if(isalpha(piece_capture)) //isalpha = se lettera
     {
-        if(num_debug == 96)
-        {
-            std::cout<<"to: "<<to<<" from: "<<from<<std::endl;
-        }
-
         //HO FATTO QUESTA MODIFICA IMPORTANTE A LOGICA UNMAKE
-        
         for
         (
             const auto& itr : fen_shared.get()->get_map_square_enpassant()
@@ -321,34 +290,13 @@ bool Movement_Piece::unmake_move(int from, int to)
         {
             if(itr.first==from && itr.second==true)
             {
-                if(num_debug == 96 || num_debug == 69)
-                {
-                    std::cout<<"HO TROVATO LA CASELLA CON ENPASSANT = FROM!"<<std::endl;
-                    std::cout<<"itr.first è: "<<itr.first<<" itr.second è: "<<itr.second<<std::endl;
-                    std::cout<<"-------------------------\n";
-                    is_case_enpassant = true; //Aggiunto recentemente
-                }   
-                //TODO: caso pezzo ha fatto enpassant quindi ritorna pezzi con enpassant
+                is_case_enpassant = true; 
             }
         }
-        //Fine modifica
-        //piece[from]->get_is_pawn_enpassant() -> is_case_enpassant cambiato 
-        //se rimetti torna tutto come prima :)
+
         if(is_case_enpassant)
         {
-            if(num_debug == 96)
-            {
-                std::cout<<"Il pezzo in from è il pedone con potere enpassant"<<std::endl;
-            }
-
             int color_offset = piece[from]->get_color() == WHITE ? 8 : -8;
-
-            if(num_debug == 96)
-            {
-                std::cout<<"color_offset: "<<color_offset<<std::endl;
-                std::cout<<"from + color_offset: "<<color_offset+from<<std::endl;
-                std::cout<<"FINE CASO ENPASSANT UNMAKE_MOVE"<<std::endl;
-            }
             
             //Riporto il pedone alla sua posizione di partenza
             piece[to] = piece[from];
@@ -366,12 +314,7 @@ bool Movement_Piece::unmake_move(int from, int to)
             fen_shared.get()->eliminate_key_map_enpassant(from);
         }
         else
-        {
-            if(num_debug == 96)
-            {
-                std::cout<<"Il pezzo nella casella: "<<from<<" non ha poteri enpassant, strano prima fai enpassant poi non hai più il potere.... dislike"<<std::endl;
-            }
-            
+        {   
             piece[to] = piece[from];
             piece[from] = nullptr;
 
