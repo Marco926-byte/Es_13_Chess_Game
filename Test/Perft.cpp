@@ -161,6 +161,8 @@ public:
         return number_position;
     }      
 
+    int perft_debug = 0;
+
     int divide
     (
         int depth,
@@ -173,6 +175,7 @@ public:
             return 1;
         }
 
+        
         engine_update_moves.get()->update_moves_all_piece();
         
         chess_logic.get()->set_turn(playing_color);
@@ -235,8 +238,7 @@ public:
 
                 //Eseguo la mossa
                 bool execute_move = engine.get()->handle_move(start_square_piece,i);
-
-
+                
                 if(!execute_move)
                 {
                     if(fen_string.get()->get_piece()[start_square_piece])
@@ -268,7 +270,7 @@ public:
                 
                 engine.get()->set_piece_capture(capture_piece);
                 engine_enpassant.get()->set_is_enpassant(is_enpassant_divide);
-
+                
                 //4) torno indietro            
                 bool is_capture_case = engine.get()->unmake_move(i,start_square_piece);
 
@@ -285,8 +287,7 @@ public:
 
                 chess_logic.get()->set_turn(playing_color);
 
-                engine_update_moves.get()->update_moves_all_piece();
-                
+                engine_update_moves.get()->update_moves_all_piece();        
             }
         }
         if(depth==initial_depth)
@@ -517,6 +518,19 @@ TEST_F(Perft, enpassant_test_forzabro)
     std::cout<<"| Nodi trovati: "<<a<<"             |"<<std::endl;
     std::cout<<"---------------------------------\n";        
 
+}
+
+TEST_F(Perft, enpassant_test_forzabro2)
+{
+    std::string fen = "kn6/1p1p1p2/pPpP4/P1P3P1/5p1p/4pPpP/4P1P1/6NK b - - 0 1";
+    fen_string.get()->set_board_fenstring(fen);
+
+    engine_update_moves.get()->update_moves_all_piece();
+    int a = divide(3,2,BLACK);
+
+    std::cout<<"---------------------------------\n";
+    std::cout<<"| Nodi trovati: "<<a<<"             |"<<std::endl;
+    std::cout<<"---------------------------------\n";
 }
 
 TEST_F(Perft, Perft_divide_debug_3_error_pawn)

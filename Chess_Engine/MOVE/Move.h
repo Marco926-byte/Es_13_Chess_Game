@@ -13,13 +13,11 @@ class Move
 private:
     int from_square, to_square;
 
+    int enpassant_square = -1;
+    
     Color color_piece;
     Character type_piece;
 
-    //char character_captured;
-
-    //Piece* piece_status=nullptr;
-    //Piece* piece_captured=nullptr;
 public:
     Move();
 
@@ -35,14 +33,8 @@ public:
     Character get_type_piece() const;
     void set_type_piece(Character type);
 
-    //char get_character_captured() const;
-    //void set_character_captured(char new_char);
-
-    //Piece* get_piece_status() const;
-    //Piece* get_piece_captured() const;
-
-    //void set_piece_status(Piece* p);
-    //void set_piece_captured(Piece *pc);
+    int get_enpassant_square() const;
+    void set_enpassant_square(int enpassant);
 };
 
 

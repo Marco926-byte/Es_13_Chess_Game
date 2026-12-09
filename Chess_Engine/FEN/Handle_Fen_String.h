@@ -73,7 +73,7 @@ public:
     //TODO: Fare nuovo file per contenere le mappe conteggio is_moved e enpassant e 
     //      e funzioni relative
     std::map<int, bool> map_get_is_moved() const;
-    void eliminate_key_map_enpassant(int key);
+    void eliminate_key_map_enpassant(int key, int fen_debug = -1);
     std::map<int, bool> get_map_square_enpassant() const;
     void set_is_moved(bool is_moved, int position_square);
     void set_is_square_enpassant(bool is_enpassant, int position_square);

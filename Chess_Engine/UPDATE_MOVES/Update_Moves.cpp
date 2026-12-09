@@ -27,15 +27,8 @@ void Update_Moves::set_debug_var(int debug)
 
 void Update_Moves::update_moves_all_piece()
 {
-    /*if(debug_var == 69)
-    {
-        std::cout<<"UPDATE_MOVES: ciao da update_all_piece\n";
-    }
-    if(debug_var == 96)
-    {
-        std::cout<<"UPDATE_MOVES: ciao da update_all_piece dopo unmake_move"<<std::endl;
-    }*/
     const auto& piece=fen_shared.get()->get_piece();   
+    
     for(int i=0; i<64; ++i)
     {
         if(piece[i])
@@ -43,7 +36,10 @@ void Update_Moves::update_moves_all_piece()
             piece[i]->update_legal_moves(fen_shared);
         }
     }
+
     enpassant_shared.get()->is_enpassant();
+    movement_ptr->set_enpassant_flag(enpassant_shared.get()->get_enpassant_value());
+
     castling_shared.get()->is_castling_dx();
     castling_shared.get()->is_castling_sx();
 }

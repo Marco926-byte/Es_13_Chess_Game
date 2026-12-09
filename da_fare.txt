@@ -2,13 +2,15 @@ DEVO:
 4. Gestire la fine del gioco.
 
 TODO: 
--)Attento test enpassant_test_forzabro mossa 29->22 fa il birbante, non riposiziona il pedone 
-killato da enpassant nella casella giusta
-$) Dentro unmake voglio fare un for in cui itero tutti i valori all'interno della mappa 
-   is_enpassant, poi forrei fare un if e vedere se è from == valore interno alla mappa se
-   si allora sono nel caso unmake enpassant sennò bone normale come sempre
-   TODO: cerca la sintassi per fare il for perchè come chiave primaria la casella 
-   e seconda chiave il valore booleano
+-)Allora brother big day: 
+    Enpassant con modifica flag enpassant come attributo alla mossa mi ha svoltato la 
+    vita, in tutti e due i test: enpassant_test_forzabro e enpassant_test c'è 1 solo nodo
+    di troppo. 
+    In enpassant_test_forzabro: 
+        In 14 -> 30 ho un nodo di troppo. Capire perchè
+    In enpassant_test
+        Tutto completamente sbagliato ma bo si vedrà dal forzabro dai  
+$) 
 
 Ricorda:
 

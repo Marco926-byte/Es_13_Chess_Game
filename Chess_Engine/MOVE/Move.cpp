@@ -6,6 +6,16 @@ Move::Move()
        
 }
 
+int Move::get_enpassant_square() const
+{
+    return enpassant_square;
+}
+
+void Move::set_enpassant_square(int enpassant)
+{
+    enpassant_square = enpassant;
+}
+
 int Move::get_from_square() const
 {
     return from_square;

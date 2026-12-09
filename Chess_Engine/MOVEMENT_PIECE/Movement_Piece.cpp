@@ -8,7 +8,16 @@ Movement_Piece::Movement_Piece
        
 {  
 
+}
 
+int Movement_Piece::get_enpassant_flag() const
+{
+    return enpassant_flag;
+}
+
+void Movement_Piece::set_enpassant_flag(int enpassant)
+{
+    enpassant_flag = enpassant;
 }
 
 void Movement_Piece::set_num_debug(int num)
@@ -40,12 +49,13 @@ void Movement_Piece::set_piece_capture(char capture)
     piece_capture = capture;
 }
 
+//debug mossa 34 -> 42
 bool Movement_Piece::handle_move(int from, int to)
 {
     /*--- INIZIO CONTROLLO PSEUDOMOSSA -----*/
     Piece* type_caracter = fen_shared.get()->get_piece()[from]; 
     
-    bool to_is_good= false;
+    bool to_is_good = false;
     
     if(type_caracter && type_caracter->get_legal_moves().size()==0)
     {
@@ -88,6 +98,8 @@ bool Movement_Piece::handle_move(int from, int to)
 
     //Imposto il colore per la mossa del pezzo:
     move.set_color_piece(piece[from]->get_color());
+
+    move.set_enpassant_square(enpassant_flag);
 
     if
     (
@@ -154,8 +166,11 @@ bool Movement_Piece::handle_move(int from, int to)
         move.set_type_piece(PAWN);
     }
 
+    stack.push(move);
+
     //Gestisco caso enpassant:
-    if(piece[from]->get_is_pawn_enpassant())
+    //if(piece[from]->get_is_pawn_enpassant())       //Codice di prima....
+    if(from == move.get_enpassant_square())      //Codice modificato
     {
         if(piece[move.get_to_square()])
         {
@@ -184,7 +199,7 @@ bool Movement_Piece::handle_move(int from, int to)
         std::string new_fen = fen_shared.get()->generate_fen_string();
         fen_shared.get()->add_fen_to_map(new_fen);
 
-        is_case_enpassant = false;
+        //is_case_enpassant = false;
 
         int color_offset = move.get_color_piece() == WHITE ? 8 : -8;
         
@@ -212,13 +227,13 @@ bool Movement_Piece::handle_move(int from, int to)
             is_case_enpassant = true;
 
             //Pusho nuova mossa nello stack
-            stack.push(move);
             
+
             return true;
         }
-        
+           
         //Pusho nuova mossa nello stack
-        stack.push(move);
+        //stack.push(move);
         return true;
     }
     else
@@ -226,6 +241,7 @@ bool Movement_Piece::handle_move(int from, int to)
         is_case_enpassant = false;
     }
 
+    //CASO MOSSA NORMALE
     if(piece[move.get_to_square()]!=nullptr)
     {
         piece_capture = piece[move.get_to_square()]->get_name_piece();
@@ -263,38 +279,24 @@ bool Movement_Piece::handle_move(int from, int to)
     std::string new_fen = fen_shared.get()->generate_fen_string();
     fen_shared.get()->add_fen_to_map(new_fen);
 
-    stack.push(move);
+    //stack.push(move);
 
     return true;
 }
 
 bool Movement_Piece::unmake_move(int from, int to)
 {
+    //CASO PROBLEMATICO 13 -> 22
+    //Genera nel posto sbagliato pedone kill da non enpassant.
+    //Noto che da 13 -> 29 si attiva l'enpassant per il pezzo[22]
+
     bool is_capture_case = false;
     const auto &piece = fen_shared.get()->get_piece();
-
-    //1) Cancella l'ultima mossa dallo stack
-    if(!stack.empty())
-    {
-        stack.pop();
-    }
 
     //2) Rigenera il pezzo eventualmente mangiato
     if(isalpha(piece_capture)) //isalpha = se lettera
     {
-        //HO FATTO QUESTA MODIFICA IMPORTANTE A LOGICA UNMAKE
-        for
-        (
-            const auto& itr : fen_shared.get()->get_map_square_enpassant()
-        )
-        {
-            if(itr.first==from && itr.second==true)
-            {
-                is_case_enpassant = true; 
-            }
-        }
-
-        if(is_case_enpassant)
+        if(to == stack.top().get_enpassant_square())
         {
             int color_offset = piece[from]->get_color() == WHITE ? 8 : -8;
             
@@ -311,7 +313,7 @@ bool Movement_Piece::unmake_move(int from, int to)
             piece[from+color_offset]->set_ismoved(is_moved_piece_from_enpassant);
             
             //Elimino enpassant dalla mappa enpassant
-            fen_shared.get()->eliminate_key_map_enpassant(from);
+            fen_shared.get()->eliminate_key_map_enpassant(from,num_debug);
         }
         else
         {   
@@ -363,7 +365,12 @@ bool Movement_Piece::unmake_move(int from, int to)
         fen_shared.get()->get_turn_ptr()->set_turn(WHITE);
     }
 
-    //4) Cancella l'attributo is_moved = true al pezzo
+    // Cancella l'ultima mossa dallo stack
+    if(!stack.empty())
+    {
+        stack.pop();
+    }
+
     return is_capture_case;
 }
 

@@ -17,6 +17,10 @@ class Movement_Piece
 private:
     int draw_counter;   //Todo:
     
+    int enpassant_flag = -1;
+
+    int prova_var_locale = 0;
+
     char piece_capture= ' ';
     
     bool is_moved_piece_to = false;
@@ -48,6 +52,10 @@ public:
     int get_num_debug() const;
     bool get_is_case_enpassant() const;
     
+    //Enpassant flag è un attributo per la mossa
+    int get_enpassant_flag() const;
+    void set_enpassant_flag(int enpassant);
+
     void set_num_debug(int num);
 };
 

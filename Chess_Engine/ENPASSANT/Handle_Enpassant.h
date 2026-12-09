@@ -16,6 +16,8 @@ private:
     bool debug_is_enpassant = false;
 
     int debug_int = 0;
+
+    int enpassant_value = -1;
 public:
     Handle_Enpassant
     (
@@ -29,10 +31,12 @@ public:
 
     bool get_is_enpassant() const;
     int get_debug_int() const;
+    int get_enpassant_value() const;
 
     void set_is_enpassant(bool new_is_enpassant);
     void set_debug_int(int debug);
-    
+    void set_enpassant_value(int enpassant);
+
     bool handle_capture_enpassant();
 
     ~Handle_Enpassant();

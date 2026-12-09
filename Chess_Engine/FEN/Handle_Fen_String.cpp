@@ -35,9 +35,28 @@ std::map<int, bool> Handle_Fen_String::get_map_square_enpassant() const
     return map_is_square_enpassant;
 }
 
-void Handle_Fen_String::eliminate_key_map_enpassant(int key)
+void Handle_Fen_String::eliminate_key_map_enpassant(int key, int fen_debug)
 {
+    if(fen_debug == 69)
+    {
+        std::cout<<"eliminate_key_map_enpassant: PRIMA erase("<<key<<"), ti faccio vedere cosa contiene la mappa: "<<std::endl;
+        for(auto const &itr : map_is_square_enpassant)
+        {
+            std::cout<<"itr.first: "<<itr.first<< " -> itr.second: "<<itr.second<<std::endl;
+        }
+    }
+    
     map_is_square_enpassant.erase(key);
+    if(fen_debug == 69)
+    {
+        std::cout<<"eliminate_key_map_enpassant: DOPO erase("<<key<<"), ti faccio vedere cosa contiene la mappa: "<<std::endl;
+        for(auto const &itr : map_is_square_enpassant)
+        {
+            std::cout<<"itr.first: "<<itr.first<< " -> itr.second: "<<itr.second<<std::endl;
+        }
+        std::cout<<"-------------------------------------"<<std::endl;
+    }
+    
 }
 
 void Handle_Fen_String::set_is_moved(bool moved, int position_square)

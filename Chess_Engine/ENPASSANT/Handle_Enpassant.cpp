@@ -25,7 +25,7 @@ bool Handle_Enpassant::is_enpassant()
         is_enpassant_value = false;
         fen_shared.get()->set_is_enpassant(is_enpassant_value);
         set_all_piece_team_is_not_enpassant();
-
+        set_enpassant_value(-1);
         return false;
     }
     else
@@ -43,7 +43,8 @@ bool Handle_Enpassant::is_enpassant()
         is_enpassant_value = false;
         fen_shared.get()->set_is_enpassant(is_enpassant_value);
         set_all_piece_team_is_not_enpassant();
-        
+
+        set_enpassant_value(-1);
         return false;
     }
 
@@ -59,7 +60,9 @@ bool Handle_Enpassant::is_enpassant()
         is_enpassant_value = false;
         fen_shared.get()->set_is_enpassant(is_enpassant_value);
         set_all_piece_team_is_not_enpassant();
-        
+
+        //Caso no enpassant, flag enpassant a -1
+        set_enpassant_value(-1);    
         return false;
     }
 
@@ -125,6 +128,10 @@ bool Handle_Enpassant::is_enpassant()
         pawn->set_is_pawn_enpassant(true);
 
         is_enpassant_value = true;
+        
+        //Imposto la casella enpassant, TODO: trovare un modo per far arrivare square a
+        //handle_move
+        set_enpassant_value(square);
 
         fen_shared.get()->set_is_enpassant(is_enpassant_value);
         fen_shared.get()->set_square_enpassant(last_move.get_to_square());
@@ -133,7 +140,20 @@ bool Handle_Enpassant::is_enpassant()
     }
 
     set_all_piece_team_is_not_enpassant();
+
+    //Caso no enpassant, imposto flag a -1;
+    set_enpassant_value(-1);
     return false;
+}
+
+int Handle_Enpassant::get_enpassant_value() const
+{
+    return enpassant_value;
+}
+
+void Handle_Enpassant::set_enpassant_value(int enpassant)
+{
+    enpassant_value = enpassant;
 }
 
 void Handle_Enpassant::set_all_piece_team_is_not_enpassant()
@@ -215,7 +235,6 @@ bool Handle_Enpassant::get_is_enpassant() const
 
 void Handle_Enpassant::set_debug_int(int debug)
 {
-    //std::cout<<"---------HANDLE_ENPASSANT: ciao debug_int = 77-----------\n";
     debug_int=debug;
 }
 
