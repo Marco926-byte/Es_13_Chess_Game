@@ -374,11 +374,11 @@ TEST_F(Perft, Perft_deep_start_black)
 }
 
 //Profondità 1: 20
-TEST_F(Perft, Perft_test_deep_1)
+TEST_F(Perft, Divide_test_deep_1)
 {
     bool success = false;
-    int pertf = pert_test(1);
-    std::cout<<"pertf = "<<pertf<<std::endl;
+    int pertf = divide(1,0,WHITE);
+
     if(pertf == 20)
     {
         success = true;       
@@ -386,33 +386,67 @@ TEST_F(Perft, Perft_test_deep_1)
     ASSERT_TRUE(success);
 }
 
-//Profondità 2: 400
-TEST_F(Perft, Perft_test_deep_2)
+TEST_F(Perft, Divide_test_deep_2)
 {
-    //Prova a sistemare la fen
     bool success = false;
-    int pertf = pert_test(2,WHITE);
-    std::cout<<"pertf = "<<pertf<<std::endl;
+    int pertf = divide(2,1,WHITE);
+
     if(pertf == 400)
     {
         success = true;       
     }
     ASSERT_TRUE(success);
 }
-
 //Profondità 3: 8902
-TEST_F(Perft, Perft_test_deep_3)
+TEST_F(Perft, Divide_test_depth_3)
 {
-    bool success = false;
-    int pertf = pert_test(3,WHITE);
-    std::cout<<"pertf = "<<pertf<<std::endl;
+    engine_update_moves.get()->update_moves_all_piece();
+    
+    //int pertf = divide(3,2,BLACK);
+    int pertf = divide(3,2,WHITE);
+    std::cout<<"---------------------------------\n";
+    std::cout<<"| Nodi trovati: "<<pertf<<"             |"<<std::endl;
+    std::cout<<"---------------------------------\n";
+    
+    bool success;
+    
     if(pertf == 8902)
     {
-        success = true;       
+        success = true;
     }
+    else
+    {
+        success = false;
+    }
+    
     ASSERT_TRUE(success);
 }
 
+//Profondità 4: 197281
+TEST_F(Perft, Divide_test_depth_4)
+{
+    engine_update_moves.get()->update_moves_all_piece();
+    
+    std::cout<<"Fen di partenza: "<<fen_string.get()->get_fen_string()<<std::endl;
+
+    int pertf = divide(4,3,WHITE);
+    
+    std::cout<<"---------------------------------\n";
+    std::cout<<"| Nodi trovati: "<<pertf<<"             |"<<std::endl;
+    std::cout<<"---------------------------------\n";
+    
+    bool success;
+    if(pertf == 197281)
+    {
+        success = true;
+    }    
+    else
+    {
+        success = false;
+    }
+    
+    ASSERT_TRUE(success); //Stampo: 197702
+}
 
 TEST_F(Perft, Perft_divide_debug_3)
 {
@@ -546,4 +580,47 @@ TEST_F(Perft, Perft_divide_debug_3_error_pawn)
     int pertf = divide(1,0,WHITE);
 
     ASSERT_FALSE(success);
+}
+
+// 
+//C2->C3
+TEST_F(Perft, Perft_debug_4_c2c3_perft3_black)
+{
+    std::string fen = "rnbqkbnr/pppppppp/8/8/8/2P5/PP1PPPPP/RNBQKBNR b - - 0 1";
+    fen_string.get()->set_board_fenstring(fen);
+
+    engine_update_moves.get()->update_moves_all_piece();
+    int a = divide(3,2,BLACK);
+
+    std::cout<<"---------------------------------\n";
+    std::cout<<"| Nodi trovati: "<<a<<"             |"<<std::endl;
+    std::cout<<"---------------------------------\n";
+}
+
+TEST_F(Perft, Perft_4_c2c3b8a6_perft2_white)
+{
+    std::string fen = "r1bqkbnr/pppppppp/n7/8/8/2P5/PP1PPPPP/RNBQKBNR w - - 0 1";
+    fen_string.get()->set_board_fenstring(fen);
+
+    engine_update_moves.get()->update_moves_all_piece();
+    int a = divide(2,1,WHITE);
+
+    std::cout<<"---------------------------------\n";
+    std::cout<<"| Nodi trovati: "<<a<<"             |"<<std::endl;
+    std::cout<<"---------------------------------\n";
+}
+
+//DA DEBUGGARE: 
+//a DEVE essere 18, problema pinnare il pedone pk sotto attacco regina 
+TEST_F(Perft, Perft_4_c2c3b8a6d1a4_perft1_black)
+{
+    std::string fen = "r1bqkbnr/pppppppp/n7/8/Q7/2P5/PP1PPPPP/RNB1KBNR b - - 0 1";
+    fen_string.get()->set_board_fenstring(fen);
+
+    engine_update_moves.get()->update_moves_all_piece();
+    int a = divide(1,0,BLACK);
+
+    std::cout<<"---------------------------------\n";
+    std::cout<<"| Nodi trovati: "<<a<<"             |"<<std::endl;
+    std::cout<<"---------------------------------\n";
 }

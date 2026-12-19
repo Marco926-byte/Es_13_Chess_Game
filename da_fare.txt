@@ -2,15 +2,10 @@ DEVO:
 4. Gestire la fine del gioco.
 
 TODO: 
--)Allora brother big day: 
-    Enpassant con modifica flag enpassant come attributo alla mossa mi ha svoltato la 
-    vita, in tutti e due i test: enpassant_test_forzabro e enpassant_test c'è 1 solo nodo
-    di troppo. 
-    In enpassant_test_forzabro: 
-        In 14 -> 30 ho un nodo di troppo. Capire perchè
-    In enpassant_test
-        Tutto completamente sbagliato ma bo si vedrà dal forzabro dai  
-$) 
+-)Ciaoooo CAMPIONEEEEEE, nuova sfida: 
+    In test c2c3b8a6d1a4_perft1_black c'è da controllare mossa sbagliata, ovvero che 
+    non viene pinnato il pedone sotto attacco violento della donna nemica al re nero
+$) Prova a controllare il file che gestisce i pin, daje brother
 
 Ricorda:
 

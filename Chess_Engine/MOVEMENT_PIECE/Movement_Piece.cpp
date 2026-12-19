@@ -59,7 +59,6 @@ bool Movement_Piece::handle_move(int from, int to)
     
     if(type_caracter && type_caracter->get_legal_moves().size()==0)
     {
-        std::cout<<"MOSSA NON FATTA PERCHÈ IL PEZZO IN FROM HA 0 MOSSE LEGALI\n";
         return false;
     }
     
@@ -82,7 +81,6 @@ bool Movement_Piece::handle_move(int from, int to)
 
     if(!to_is_good)
     {    
-        std::cout<<"mossa non fatta perchè non trovata nelle mosse legali di tale pezzo\n";
         return false;
     }
     /*---- FINE CONTROLLO PSEUDOMOSSA MOSSA ----*/
