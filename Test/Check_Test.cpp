@@ -10,19 +10,20 @@
 class Check_Test: public ::testing::Test
 {
 protected:
-    std::unique_ptr<Handle_Chessboard> chess_logic;
+    std::shared_ptr<Handle_Chessboard> chess_logic;
     std::shared_ptr<Find_King> engine_find_king;
     std::shared_ptr<Handle_Fen_String> fen_string;
     std::unique_ptr<Movement_Piece> engine;
     std::shared_ptr<Handle_Enpassant> engine_enpassant;
     std::shared_ptr<Check> engine_check_logic;  
     std::shared_ptr<Castling> engine_castling_logic;
+    std::shared_ptr<Handle_Pin> engine_pin;
     std::unique_ptr<Update_Moves> engine_update_moves;
 public:
     void SetUp() override
     {
         //Inizializzo la logica dei turni
-        chess_logic = std::make_unique<Handle_Chessboard>
+        chess_logic = std::make_shared<Handle_Chessboard>
         (
             
         );
@@ -66,11 +67,21 @@ public:
             engine_find_king
         );
 
+        engine_pin = std::make_shared<Handle_Pin>
+        (
+            engine_find_king,
+            engine_check_logic
+        );
+
         engine_update_moves = std::make_unique<Update_Moves>
         (
             fen_string,
+            engine_pin,
             engine_enpassant,
             engine.get(),
+            engine_find_king,
+            engine_check_logic,
+            chess_logic.get(),
             engine_castling_logic
         );
     }

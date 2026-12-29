@@ -87,8 +87,12 @@ public:
         engine_update_moves = std::make_shared<Update_Moves>
         (
             fen_string,
+            engine_pin,
             engine_enpassant,
             engine.get(),
+            engine_find_king,
+            engine_check_logic,
+            chess_logic.get(),
             engine_castling_logic
         );
 

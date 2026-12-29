@@ -7,6 +7,7 @@ class Pawn: public Piece
 {
 private:
     bool is_pawn_enpassant = false;
+    int debug_num = -1;
 public:
     Pawn(int pos, char character);
     

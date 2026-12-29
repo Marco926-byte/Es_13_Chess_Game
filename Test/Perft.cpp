@@ -10,18 +10,19 @@
 class Perft: public ::testing::Test
 {
 protected:
-    std::unique_ptr<Handle_Chessboard> chess_logic;
+    std::shared_ptr<Handle_Chessboard> chess_logic;
     std::shared_ptr<Find_King> engine_find_king;
     std::shared_ptr<Handle_Fen_String> fen_string;
     std::unique_ptr<Movement_Piece> engine;
     std::shared_ptr<Handle_Enpassant> engine_enpassant;
     std::shared_ptr<Check> engine_check_logic;  
     std::shared_ptr<Castling> engine_castling_logic;
+    std::shared_ptr<Handle_Pin> engine_pin;
     std::unique_ptr<Update_Moves> engine_update_moves;
 public:
     void SetUp() override
     {
-        chess_logic = std::make_unique<Handle_Chessboard>
+        chess_logic = std::make_shared<Handle_Chessboard>
         (
             
         );
@@ -68,14 +69,23 @@ public:
             engine_find_king
         );
 
+        engine_pin = std::make_shared<Handle_Pin>
+        (
+            engine_find_king,
+            engine_check_logic
+        );
+
         engine_update_moves = std::make_unique<Update_Moves>
         (
             fen_string,
+            engine_pin,
             engine_enpassant,
             engine.get(),
+            engine_find_king,
+            engine_check_logic,
+            chess_logic.get(),
             engine_castling_logic
         );
-        //engine_update_moves.get()->update_moves_all_piece();
     }
 
     int pert_test
@@ -138,16 +148,6 @@ public:
 
                 //2) Faccio la mossa e cambio turno:
                 bool execute_move = engine.get()->handle_move(start_square_piece,i);
-
-                /*if(!execute_move)
-                {
-                    std::cout<<"La mossa da: "<<start_square_piece<<" a: "<<i<<" NON È STATA EFFETTUATA\n";
-                }
-                else
-                {
-                    std::cout<<"La mossa da: "<<start_square_piece<<" a: "<<i<<" È STATA EFFETTUATA\n";   
-                }*/
-
                 chess_logic.get()->set_turn(next_turn);
                 
                 //3) Ricorsione, accumulo i risultati:
@@ -175,11 +175,10 @@ public:
             return 1;
         }
 
+        chess_logic.get()->set_turn(playing_color);
         
         engine_update_moves.get()->update_moves_all_piece();
-        
-        chess_logic.get()->set_turn(playing_color);
-
+    
         std::map<int,std::vector<int>> m_piece_move;
 
         //REGISTRO TUTTE LE MOSSE LEGALI DISPONIBILI
@@ -597,6 +596,33 @@ TEST_F(Perft, Perft_debug_4_c2c3_perft3_black)
     std::cout<<"---------------------------------\n";
 }
 
+TEST_F(Perft, Perft_4_c2c3d7d6_perft2_white)
+{
+    std::string fen = "rnbqkbnr/ppp1pppp/3p4/8/8/2P5/PP1PPPPP/RNBQKBNR w - - 0 1";
+    fen_string.get()->set_board_fenstring(fen);
+
+    engine_update_moves.get()->update_moves_all_piece();
+    int a = divide(2,1,WHITE);
+
+    std::cout<<"---------------------------------\n";
+    std::cout<<"| Nodi trovati: "<<a<<"             |"<<std::endl;
+    std::cout<<"---------------------------------\n";
+}
+
+TEST_F(Perft, Perft_4_c2c3d7d6d1a4_perft1_black)
+{
+    std::string fen = "rnbqkbnr/ppp1pppp/3p4/8/Q7/2P5/PP1PPPPP/RNB1KBNR b - - 0 1";
+    fen_string.get()->set_board_fenstring(fen);
+
+    engine_update_moves.get()->update_moves_all_piece();
+    int a = divide(1,0,BLACK);
+
+    std::cout<<"---------------------------------\n";
+    std::cout<<"| Nodi trovati: "<<a<<"             |"<<std::endl;
+    std::cout<<"---------------------------------\n";
+}
+
+
 TEST_F(Perft, Perft_4_c2c3b8a6_perft2_white)
 {
     std::string fen = "r1bqkbnr/pppppppp/n7/8/8/2P5/PP1PPPPP/RNBQKBNR w - - 0 1";
@@ -614,13 +640,29 @@ TEST_F(Perft, Perft_4_c2c3b8a6_perft2_white)
 //a DEVE essere 18, problema pinnare il pedone pk sotto attacco regina 
 TEST_F(Perft, Perft_4_c2c3b8a6d1a4_perft1_black)
 {
-    std::string fen = "r1bqkbnr/pppppppp/n7/8/Q7/2P5/PP1PPPPP/RNB1KBNR b - - 0 1";
+    std::cout<<"INIZIO TEST c2c3b8a6d1a4.....\n";
+    std::string fen = "3pkp2/3p1p2/p4P2/P1p5/Q1P5/PP1p1p2/P2P1P2/3PKP2 b - - 0 1";
     fen_string.get()->set_board_fenstring(fen);
 
     engine_update_moves.get()->update_moves_all_piece();
-    int a = divide(1,0,BLACK);
+    int a = divide(1,0,BLACK);  //DEVE TORNARE 0
 
     std::cout<<"---------------------------------\n";
     std::cout<<"| Nodi trovati: "<<a<<"             |"<<std::endl;
     std::cout<<"---------------------------------\n";
 }
+
+TEST_F(Perft, Perft_c2c3b8a6d1a4_multiple_attack_black)
+{
+    std::string fen = "8/p6p/P1ppp2P/R1pkp2R/P6P/2PPP3/8/4K3 b - - 0 1";
+    fen_string.get()->set_board_fenstring(fen);
+
+    engine_update_moves.get()->update_moves_all_piece();
+    int a = divide(1,0,BLACK);  //DEVE TORNARE 0
+
+    std::cout<<"---------------------------------\n";
+    std::cout<<"| Nodi trovati: "<<a<<"             |"<<std::endl;
+    std::cout<<"---------------------------------\n"; 
+}
+
+

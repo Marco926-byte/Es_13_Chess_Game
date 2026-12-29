@@ -10,6 +10,8 @@
 class Handle_Pin
 {
 private:
+    int debug_num = -1;
+
     std::shared_ptr<Find_King> find_king_shared;
     std::shared_ptr<Check> check_shared;
 public:

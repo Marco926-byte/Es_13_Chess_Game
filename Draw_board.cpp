@@ -79,8 +79,12 @@ Draw_board::Draw_board(wxFrame* parent)
             std::make_shared<Update_Moves>
             (
                 fen_shared,
+                pin_shared,
                 enpassant_shared,
                 game_movement,
+                find_king_shared,
+                check_shared,
+                chess_handler,
                 castling_shared
             )
         ),

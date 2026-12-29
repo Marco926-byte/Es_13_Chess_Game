@@ -19,7 +19,8 @@ protected:
     std::shared_ptr<Movement_Piece> engine;
     std::shared_ptr<Handle_Enpassant> engine_enpassant; 
     std::shared_ptr<Check> engine_check_logic;
-    std::shared_ptr<Castling> engine_castling_logic;  
+    std::shared_ptr<Castling> engine_castling_logic;
+    std::shared_ptr<Handle_Pin> engine_pin;  
     std::shared_ptr<Update_Moves> engine_update_moves;
 public:
     void SetUp() override
@@ -68,11 +69,22 @@ public:
             chess_logic.get(),
             engine_find_king
         );
+
+        engine_pin = std::make_shared<Handle_Pin>
+        (
+            engine_find_king,
+            engine_check_logic
+        );
+
         engine_update_moves = std::make_shared<Update_Moves>
         (
             fen_string,
+            engine_pin,
             engine_enpassant,
             engine.get(),
+            engine_find_king,
+            engine_check_logic,
+            chess_logic.get(),
             engine_castling_logic
         );
         engine_update_moves.get()->update_moves_all_piece();

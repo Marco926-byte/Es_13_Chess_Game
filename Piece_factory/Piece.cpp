@@ -164,6 +164,11 @@ Piece::Piece(int pos_square,char c)
 void Piece::diagonal_move(Piece** ptr,std::vector<int> &legal_moves)
 {
     //posizioni delle quattro diagonali della cella avanzato di 1 insomma   
+    /*if(ptr[this->square]->get_name_piece() == 'Q')
+    {
+        std::cout<<"Ciao da diagonal_move, sto controllando il pezzo Q nella posizione this->square"<<std::endl;
+    }*/
+
     int diagonal[4]{-9,-7,7,9};
 
     this->map_path[this->square]={};
@@ -177,12 +182,14 @@ void Piece::diagonal_move(Piece** ptr,std::vector<int> &legal_moves)
         std::min(7-this->row,7-this->coloum),
     };
 
+    //std::cout<<"Piece: entro nel for per le 4 diagonali: "<<std::endl;
     //Creo for per le 4 diagonali
     for(int i=0; i<4; i++)
     {
-        int current_square_move=this->square;
-                                            //Questa inizializzazione è per calcolarmi 
-                                            //le mosse che può fare il pezzo 
+        int current_square_move=this->square;       //Questa inizializzazione è per calcolarmi 
+                                                    //le mosse che può fare il pezzo 
+
+        //std::cout<<" i = "<<i<<" e current_square_move = this->square = "<<current_square_move<<std::endl;
 
         for(int j=0;j<end_board_diagonal[i];j++)
             //ciclo for per le mosse, ovviamente non devo uscire dalla scacchiera
@@ -191,9 +198,11 @@ void Piece::diagonal_move(Piece** ptr,std::vector<int> &legal_moves)
                                             //Importante! qua la variabile memorizza
                                             //le mosse legali per la diagonale[i]
 
+            //std::cout<<"j = "<<j<<" La casella controllata è (current_square_move) = "<<current_square_move<<std::endl;
+            
             if(current_square_move<0 || current_square_move>= 64)
-                //Controllino per non avere il SegFault :))))
             {
+                //std::cout<<"(current_square_move) esce dai numeri consentiti dalla scacchiera, esco!"<<std::endl;
                 break; //Casella fuori dalla scacchiera 
             }
 
@@ -201,10 +210,13 @@ void Piece::diagonal_move(Piece** ptr,std::vector<int> &legal_moves)
             if(ptr[current_square_move]!=nullptr && 
                 this->color==ptr[current_square_move]->get_color())
             {
+                //std::cout<<"Il pezzo è dello stesso colore, stoppati"<<std::endl;
                 break;
             }
 
+
             //Se il quadrato è vuoto oppure del colore opposto aggiungi alle mosse legali
+            //std::cout<<"Aggiungo current_square_move = "<<current_square_move<<" alle mosse legali del pezzo di nome: "<<ptr[this->square]->get_name_piece()<<std::endl;
             legal_moves.push_back(current_square_move);
             
             //Inserisco nella map_path la mossa legale
@@ -214,6 +226,7 @@ void Piece::diagonal_move(Piece** ptr,std::vector<int> &legal_moves)
             if(ptr[current_square_move]!=nullptr&& 
                 this->color!=ptr[current_square_move]->get_color())
             {
+                //std::cout<<"il quadrato è appartenuto a un pezzo di colore opposto allora stoppati"<<std::endl;
                 break;
             }            
         }

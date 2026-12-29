@@ -101,7 +101,6 @@ bool Handle_Pin::handle_pin_on_king_straight
                     //che coprono il re, le altre le devo cancellare
                     for(auto itr : v_piece_friend)
                     {                   
-                        std::cout<<itr->get_name_piece()<<std::endl;
                         for(int move : itr->get_legal_moves())
                         {
                             //Devo simulare le mosse....
@@ -160,14 +159,13 @@ bool Handle_Pin::handle_pin_on_king_diagonal
     Color current_player_color
 )
 {
-    //std::cout<<"ciao da handle_pin_on_king_diagonal\n";
     bool is_pin = false;
 
     //posizioni delle quattro diagonali della cella avanzato di 1 insomma   
     int diagonal[4]{-9,-7,7,9};
 
     Piece *ptr_king=find_king_shared.get()->find_king_current_turn(board,current_player_color);
-
+    
     std::vector<Piece*> v_piece_friend={};
     
     if(!ptr_king)
@@ -185,18 +183,17 @@ bool Handle_Pin::handle_pin_on_king_diagonal
         std::min(7-ptr_king->get_row(),7-ptr_king->get_col())        
     };
 
-    
     //parte la vista del re in diagonale:
     for(int i=0; i<4; i++)
     {
         int current_move = ptr_king->get_square();     //Resetto la mossa ipotetica
 
         v_piece_friend.clear();
-
+        
         for(int j=0; j<end_board_diagonal[i]; j++)
         {   
             current_move+=diagonal[i];
-
+            
             //Non deve uscire dai numeri della scacchiera
             if(current_move<0 || current_move>64)
             {
@@ -234,29 +231,37 @@ bool Handle_Pin::handle_pin_on_king_diagonal
                 board[current_move]->get_color()!=current_player_color
             )           
             {
+                
                 if(v_piece_friend.size()==1)
                 {
                     //Okay ho il pezzo amico, ora devo simulare le mosse e registrare solamente le mosse
                     //che coprono il re, le altre le devo cancellare
-
                     for(auto itr : v_piece_friend)
                     {
                         for(int move : itr->get_legal_moves())
                         {
                             //Devo simulare le mosse....
                             int original_square = itr->get_square();
+                            
                             Piece *original_piece = board[move];
-
+                            
                             //Temporaneamente muovo il pezzo e simulo...
                             board[move]= itr;
                             board[original_square] = nullptr;
                             itr->set_square(move);
-
-                            if(check_shared.get()->handle_check_on_king_diagonal(ptr_king->get_square(),board,current_player_color))
+                            
+                            if
+                            (
+                                check_shared.get()->handle_check_on_king_diagonal
+                                    (
+                                        ptr_king->get_square(),
+                                        board,
+                                        current_player_color
+                                    )
+                            )
                             {
                                 is_pin = true;
-                                //std::cout<<"Pezzo pinnato attacco diagonale\n";
-                                itr->remove_legal_move(move);                                
+                                itr->remove_legal_move(move);
                             }
 
                             //Reimposta la posizione originale....
