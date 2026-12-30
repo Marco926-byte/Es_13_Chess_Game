@@ -61,7 +61,7 @@ bool Handle_Pin::handle_pin_on_king_straight
             current_move+=single_straight[i];
 
             //Non deve uscire dai numeri della scacchiera
-            if(current_move<0 || current_move>64)
+            if(current_move<0 || current_move>=64)
             {
                 continue;
             }

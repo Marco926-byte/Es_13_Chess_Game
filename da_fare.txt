@@ -2,8 +2,8 @@ DEVO:
 4. Gestire la fine del gioco.
 
 TODO: 
--)Debugga a raffica brother, che il log sia con te fratello :)
-$) 
+-)Problema: perft 4 lentissimo
+$) Controlla le nuove funzioni aggiunte nell'update_moves e guarda perchè sono così lente
 
 Ricorda:
 

@@ -5,6 +5,11 @@ Check::Check()
     
 }
 
+void Check::clear_v_check_attack()
+{
+    v_check_attack.clear();
+}
+
 std::vector<int> Check::get_v_check_attack() const
 {
     return v_check_attack;

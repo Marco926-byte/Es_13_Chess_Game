@@ -78,7 +78,10 @@ void Update_Moves::update_moves_all_piece()
         chessboard_turn_ptr->get_turn()
         //fen_shared.get()->get_turn_ptr()->get_turn()
     );
-    
+
+    //Pulisco v_check_attack ogni volta che verifico lo scacco
+    check_shared.get()->clear_v_check_attack();
+
     if
     (
         check_shared.get()->handle_check_on_king_straight
@@ -97,6 +100,9 @@ void Update_Moves::update_moves_all_piece()
             check_shared.get()->get_v_check_attack()
         );
     }
+    
+    //Pulisco v_check_attack ogni volta che verifico lo scacco
+    check_shared.get()->clear_v_check_attack();
 
     if
     (
@@ -116,6 +122,9 @@ void Update_Moves::update_moves_all_piece()
         );
     }
 
+    //Pulisco v_check_attack ogni volta che verifico lo scacco
+    check_shared.get()->clear_v_check_attack();
+
     if
     (
         check_shared.get()->handle_check_on_king_knight
@@ -133,6 +142,9 @@ void Update_Moves::update_moves_all_piece()
             check_shared.get()->get_v_check_attack()
         );
     }
+    //Pulisco v_check_attack ogni volta che verifico lo scacco
+    check_shared.get()->clear_v_check_attack();
+
 }
 
 void Update_Moves::update_move_in_check
